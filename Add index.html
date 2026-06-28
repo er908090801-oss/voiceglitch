@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Glitch</title>
+<style>
+body{margin:0;padding:0;background:#0a0a0f;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center}
+h1{font-size:2em;margin-bottom:20px}
+.mic{width:120px;height:120px;border-radius:50%;background:#ff0040;display:flex;align-items:center;justify-content:center;font-size:3em;cursor:pointer;transition:.3s}
+.mic.on{background:#00ff80}
+button{margin:10px;padding:12px 24px;border:none;border-radius:10px;background:#1a1a2e;color:#fff;font-size:1em;cursor:pointer}
+button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<h1>🎙️ Voice Glitch</h1>
+<div id="mic" class="mic">🔴</div>
+<button id="startBtn">فتح المايك</button>
+<button id="joinBtn" disabled>دخول غرفة صوت</button>
+<p style="margin-top:20px;opacity:.6">نظام وكالات قريبا</p>
+<script>
+let mic=document.getElementById('mic'),startBtn=document.getElementById('startBtn'),joinBtn=document.getElementById('joinBtn'),stream=null;
+startBtn.onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});mic.classList.add('on');mic.textContent='🟢';startBtn.disabled=true;joinBtn.disabled=false;alert('المايك شغال ✅')}catch(e){alert('ارفضت اذن المايك ❌')}}
+joinBtn.onclick=()=>alert('جاهز للدخول. رح نربط السيرفر بعدين');
+</script>
+</body>
+</html>
